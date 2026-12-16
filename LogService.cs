@@ -76,9 +76,32 @@ public class LogService
             return null;
         }
     }
-    public IEnumerable<Log> SearchLogsForText(string text)
+    public IEnumerable<Log> GetLogsByLevel(string input)
     {
-        return logs.Where(a => a.Message.Contains(text, StringComparison.OrdinalIgnoreCase));
+        return logs.Where(a => a.Level == input);
+    }
+    public IEnumerable<Log> GetLogsBySource(string input)
+    {
+        return logs.Where(a => a.Source == input);
+    }
+    public IEnumerable<Log>? SearchLogsForText(string? level, string? source, string? message)
+    {
+        if (!string.IsNullOrEmpty(level))
+        {
+            return logs.Where(a => a.Level.Contains(level, StringComparison.OrdinalIgnoreCase));
+        }
+        else if (!string.IsNullOrEmpty(source))
+        {
+            return logs.Where(a => a.Source.Contains(source, StringComparison.OrdinalIgnoreCase));
+        }
+        else if (!string.IsNullOrEmpty(message))
+        {
+            return logs.Where(a => a.Message.Contains(message, StringComparison.OrdinalIgnoreCase));
+        }
+        else
+        {
+            return null;
+        }
     }
     public StatisticsStruct GetLogStatistics()
     {
