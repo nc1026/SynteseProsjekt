@@ -61,6 +61,7 @@ public class LogService
     {
         return logs.ToList();
     }
+
     public IEnumerable<Log>? GetSortedLogs(bool level, bool source)
     {
         if (level)
@@ -76,14 +77,17 @@ public class LogService
             return null;
         }
     }
+
     public IEnumerable<Log> GetLogsByLevel(string input)
     {
         return logs.Where(a => a.Level == input);
     }
+
     public IEnumerable<Log> GetLogsBySource(string input)
     {
         return logs.Where(a => a.Source == input);
     }
+
     public IEnumerable<Log>? SearchLogsForText(string? level, string? source, string? message)
     {
         if (!string.IsNullOrEmpty(level))
@@ -103,6 +107,7 @@ public class LogService
             return null;
         }
     }
+    
     public StatisticsStruct GetLogStatistics()
     {
         StatisticsStruct stats = new StatisticsStruct
@@ -115,6 +120,7 @@ public class LogService
         };
         return stats;
     }
+
     public Log? ParseToLog(string text)
     {
         try
@@ -132,6 +138,7 @@ public class LogService
             return null;
         }
     }
+
     public string? ParseToText(Log log)
     {
         try

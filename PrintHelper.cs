@@ -15,6 +15,7 @@ public class PrintHelper
         Console.WriteLine("9 - Quit");
         Console.Write("Choice: ");
     }
+
     public void PrintStatisticsMenu()
     {
         Console.WriteLine();
@@ -24,6 +25,7 @@ public class PrintHelper
         Console.WriteLine("3 - Back to Main Menu");
         Console.Write("Choice: ");
     }
+
     public void PrintSearchMenu()
     {
         Console.WriteLine();
@@ -34,6 +36,7 @@ public class PrintHelper
         Console.WriteLine("4 - Back to Main Menu");
         Console.Write("Choice: ");
     }
+
     public void PrintStatisticsReport(StatisticsStruct statisticsStruct)
     {
         Console.WriteLine();
@@ -44,6 +47,7 @@ public class PrintHelper
         Console.WriteLine($"Error Count: {statisticsStruct.ErrorCount}");
         Console.WriteLine($"Contains Errors: {statisticsStruct.ContainsErrors}");
     }
+    
     public void PrintLog(Log log)
     {
         Console.WriteLine();

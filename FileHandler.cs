@@ -7,6 +7,7 @@ public class FileHandler
     {
         return File.Exists(path);
     }
+
     public List<string> ReadLogFile(string path)
     {
         if (!CheckIfFileExists(path))
@@ -17,10 +18,12 @@ public class FileHandler
 
         return File.ReadAllLines(path).ToList();
     }
+
     public void WriteLogFile(string path, List<string> convertedLogs)
     {
         File.WriteAllLines(path, convertedLogs);
     }
+    
     public void WriteStatisticsFile(string path, StatisticsStruct statisticsStruct)
     {
         List<string> stats = new List<string>();
