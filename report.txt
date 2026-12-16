@@ -1,0 +1,5 @@
+Total Count: 10
+Info Count: 4
+Warning Count: 3
+Error Count: 3
+Contains Errors: True

@@ -1,5 +1,8 @@
 public class FileHandler
 {
+    public const string LogsPath = "events.txt";
+    public const string ReportsPath = "report.txt";
+
     private bool CheckIfFileExists(string path)
     {
         return File.Exists(path);
@@ -12,7 +15,7 @@ public class FileHandler
             service.PopulateLogs();
         }
 
-        return File.ReadAllLines(path);
+        return File.ReadAllLines(path).ToList();
     }
     public void WriteLogFile(string path, List<string> convertedLogs)
     {

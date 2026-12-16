@@ -2,11 +2,12 @@
 
 public class LogService
 {
-    private FileHandler fileHandler = new FileHandler();
-    private List<Log> logs = fileHandler.ReadLogFile(LogsPath);
+    private List<Log> logs = new List<Log>();
 
-    public List<Log> PopulateLogs()
+    public void PopulateLogs()
     {
+        FileHandler fileHandler = new FileHandler();
+
         List<Log> logList = new List<Log>
         {
             new Log("INFO", "Checkout", "Application started"),
@@ -25,15 +26,42 @@ public class LogService
 
         foreach (var log in logList)
         {
-            convertedLogs.Add(ParseToText(log));
+            var converted = ParseToText(log);
+            if (!string.IsNullOrWhiteSpace(converted))
+            {
+                convertedLogs.Add(converted);
+            }
         }
-        fileHandler.WriteLogFile(LogsPath, convertedLogs);
+        fileHandler.WriteLogFile(FileHandler.LogsPath, convertedLogs);
     }
+
+    public bool LoadLogs()
+    {
+        try
+        {
+            FileHandler fileHandler = new FileHandler();
+            logs.Clear();
+            foreach (var log in fileHandler.ReadLogFile(FileHandler.LogsPath))
+            {
+                var converted = ParseToLog(log);
+                if (converted != null)
+                {
+                    logs.Add(converted);
+                }
+            }
+            return true;
+        }
+        catch (Exception e)
+        {
+            return false;
+        }
+    }
+
     public List<Log> GetAllLogs()
     {
         return logs.ToList();
     }
-    public IEnumerable<Log> GetSortedLogs(bool level, bool source)
+    public IEnumerable<Log>? GetSortedLogs(bool level, bool source)
     {
         if (level)
         {
@@ -42,6 +70,10 @@ public class LogService
         else if (source)
         {
             return logs.OrderBy(a => a.Source);
+        }
+        else
+        {
+            return null;
         }
     }
     public IEnumerable<Log> SearchLogsForText(string text)
@@ -56,7 +88,7 @@ public class LogService
             InfoCount = logs.Count(a => a.Level == "INFO"),
             WarningCount = logs.Count(a => a.Level == "WARNING"),
             ErrorCount = logs.Count(a => a.Level == "ERROR"),
-            ContainsErrors = stats.ErrorCount != 0
+            ContainsErrors = logs.Count(a => a.Level == "ERROR") != 0
         };
         return stats;
     }
@@ -74,6 +106,7 @@ public class LogService
         catch (Exception e)
         {
             Console.WriteLine("Corrupt data");
+            return null;
         }
     }
     public string? ParseToText(Log log)
@@ -89,6 +122,7 @@ public class LogService
         catch (Exception e)
         {
             Console.WriteLine("Corrupt data");
+            return null;
         }
     }
 }
